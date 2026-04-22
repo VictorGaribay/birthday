@@ -117,6 +117,31 @@
                     opacity: 0;
                 }
             }
+            @keyframes sealPrompt {
+                0%,
+                100% {
+                    transform: translate(-50%, -50%) translateY(0) scale(1);
+                }
+                25% {
+                    transform: translate(-50%, -50%) translateY(-4px)
+                        scale(1.03);
+                }
+                55% {
+                    transform: translate(-50%, -50%) translateY(2px)
+                        scale(0.99);
+                }
+            }
+            @keyframes sealPulse {
+                0%,
+                100% {
+                    opacity: 0.2;
+                    transform: translate(-50%, -50%) scale(0.94);
+                }
+                50% {
+                    opacity: 0.48;
+                    transform: translate(-50%, -50%) scale(1.12);
+                }
+            }
 
             .hero {
                 min-height: 100svh;
@@ -358,13 +383,32 @@
                 transition:
                     opacity 0.4s ease,
                     transform 0.8s ease;
+                animation: sealPrompt 2.2s ease-in-out infinite;
                 font-size: 42px;
                 font-weight: bold;
+            }
+            .seal::after {
+                content: "";
+                position: absolute;
+                inset: -8px;
+                border-radius: 50%;
+                border: 1px solid rgba(255, 234, 210, 0.7);
+                box-shadow: 0 0 20px rgba(255, 215, 170, 0.28);
+                transform: translate(-50%, -50%);
+                left: 50%;
+                top: 50%;
+                animation: sealPulse 2.2s ease-in-out infinite;
+                pointer-events: none;
             }
             body.opening .seal,
             body.opened .seal {
                 opacity: 0;
                 transform: translate(-50%, -50%) scale(0.66);
+                animation: none;
+            }
+            body.opening .seal::after,
+            body.opened .seal::after {
+                animation: none;
             }
 
             .viewer {
@@ -529,25 +573,14 @@
                 position: relative;
                 z-index: 3;
                 margin-top: 50px;
-                padding: 0 12px 18px;
-            }
-            .music-panel {
-                width: 100%;
-                max-width: 520px;
-                margin: 0 auto;
+                margin-bottom: 18px;
+                padding: 0;
                 display: flex;
-                gap: 10px;
-                align-items: center;
-                background: rgba(255, 250, 246, 0.82);
-                border: 1px solid rgba(199, 150, 91, 0.22);
-                border-radius: 24px;
-                padding: 12px;
-                backdrop-filter: blur(14px);
-                box-shadow: var(--shadow-soft);
-            }
-            .music-info {
-                flex: 1;
-                min-width: 0;
+                justify-content: center;
+                background: transparent;
+                border: 0;
+                box-shadow: none;
+                backdrop-filter: none;
             }
             .music-title {
                 font-family: Arial, sans-serif;
@@ -626,11 +659,9 @@
                 .invite-wrap {
                     background: var(--champagne);
                 }
-                .music-panel {
-                    flex-wrap: wrap;
-                }
-                .music-panel .primary {
-                    flex: 1 1 100%;
+                .music-panel-wrap .primary {
+                    flex: 0 0 auto;
+                    max-width: 280px;
                 }
                 .topbar {
                     padding-left: 12px;
@@ -643,7 +674,8 @@
                 }
                 .music-panel-wrap {
                     margin-top: -14px;
-                    padding: 0 10px 10px;
+                    margin-bottom: 10px;
+                    padding: 0;
                 }
             }
         </style>
@@ -656,7 +688,8 @@
             <section class="hero" id="hero">
                 <div class="hero-card">
                     <div class="pill">
-                        Invitación premium · Camila · 24 Abril 2026
+                        Una invitacion especial para celebrar a Camila · Abril
+                        2026
                     </div>
                     <div class="envelope-scene">
                         <div
@@ -682,7 +715,7 @@
                                         class="mini-top"
                                         style="margin-top: 12px"
                                     >
-                                        Toca para abrir
+                                        Abre la tarjeta para ver la invitación
                                     </div>
                                 </div>
                             </div>
@@ -725,24 +758,13 @@
                                 alt="Invitación de Camila"
                             />
                             <div class="music-panel-wrap">
-                                <div class="music-panel">
-                                    <div class="music-info">
-                                        <div class="music-title">
-                                            Melodía de cumpleaños
-                                        </div>
-                                        <div class="music-sub">
-                                            Sonido festivo al abrir la
-                                            invitación
-                                        </div>
-                                    </div>
-                                    <a
-                                        class="action-btn primary"
-                                        href="https://maps.app.goo.gl/N3tAayxyyWvbE2XY8?g_st=ac"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        >📍 Ver ubicación</a
-                                    >
-                                </div>
+                                <a
+                                    class="action-btn primary"
+                                    href="https://maps.app.goo.gl/N3tAayxyyWvbE2XY8?g_st=ac"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >📍 Ver ubicación</a
+                                >
                             </div>
                             <div class="spotlight"></div>
                         </div>
